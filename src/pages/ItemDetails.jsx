@@ -1,8 +1,9 @@
-
+﻿
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/items";
+import { API_ROOT } from "../config/api";
+const API_URL = `${API_ROOT}/items`;
 
 export default function ItemDetails() {
   const { id } = useParams();
@@ -79,7 +80,7 @@ export default function ItemDetails() {
   return (
     <main className="page-section container">
       <Link to="/items" className="back-link">
-        ← Back to Browse Items
+        â† Back to Browse Items
       </Link>
 
       <div className="details-layout">
@@ -140,3 +141,4 @@ export default function ItemDetails() {
     </main>
   );
 }
+

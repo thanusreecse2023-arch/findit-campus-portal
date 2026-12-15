@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/reports/public";
+import { API_ROOT } from "../config/api";
+const API_URL = `${API_ROOT}/reports/public`;
 
 export default function LostItems() {
   const [reports, setReports] = useState([]);

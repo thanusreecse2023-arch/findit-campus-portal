@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
-const API_URL = "http://localhost:5000";
+import API_BASE_URL from "../../config/api";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/login`, {
+      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -257,4 +257,6 @@ export default function AdminLogin() {
     </main>
   );
 }
+
+
 

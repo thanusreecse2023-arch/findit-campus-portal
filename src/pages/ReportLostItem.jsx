@@ -1,8 +1,9 @@
-
+﻿
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/reports";
+import { API_ROOT } from "../config/api";
+const API_URL = `${API_ROOT}/reports`;
 
 const initialForm = {
   itemName: "",
@@ -185,3 +186,4 @@ export default function ReportLostItem() {
     </main>
   );
 }
+

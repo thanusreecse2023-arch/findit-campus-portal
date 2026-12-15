@@ -1,8 +1,9 @@
-
+﻿
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/items";
+import { API_ROOT } from "../config/api";
+const API_URL = `${API_ROOT}/items`;
 
 const categories = [
   "All",
@@ -141,7 +142,7 @@ export default function BrowseItems() {
                 <p>{item.category || "Others"}</p>
 
                 <p className="item-location">
-                  📍 {item.location || "Campus"}
+                  ðŸ“ {item.location || "Campus"}
                 </p>
 
                 <Link
@@ -158,3 +159,4 @@ export default function BrowseItems() {
     </main>
   );
 }
+

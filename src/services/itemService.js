@@ -1,4 +1,4 @@
-const API="http://localhost:5000/api";
+﻿import { API_ROOT as API } from "../config/api";
 async function call(path,options={}) {
  const res=await fetch(API+path,{headers:{"Content-Type":"application/json",...(options.headers||{})},...options});
  const body=await res.json().catch(()=>({}));
@@ -11,3 +11,4 @@ export const updateItem=(id,changes)=>call(`/items/${id}`,{method:"PUT",body:JSO
 export const deleteItem=id=>call(`/items/${id}`,{method:"DELETE"});
 export const getLostReports=()=>call("/reports");
 export const addLostReport=report=>call("/reports",{method:"POST",body:JSON.stringify(report)});
+

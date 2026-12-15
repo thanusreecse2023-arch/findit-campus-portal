@@ -1,7 +1,9 @@
 ﻿import React, { useEffect, useState } from "react";
 
-const ITEMS_API = "http://localhost:5000/api/items";
-const REPORTS_API = "http://localhost:5000/api/reports";
+import { API_ROOT } from "../../config/api";
+
+const ITEMS_API = `${API_ROOT}/items`;
+const REPORTS_API = `${API_ROOT}/reports`;
 
 const emptyForm = {
   name: "",
