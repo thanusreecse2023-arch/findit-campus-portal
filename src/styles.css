@@ -1,0 +1,228 @@
+/* =========================================
+   LOST ITEMS — PUBLIC PAGE
+========================================= */
+
+.lost-items-page {
+  padding-top: 45px;
+  padding-bottom: 80px;
+}
+
+.lost-items-hero {
+  padding: 65px 55px;
+  margin-bottom: 35px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(126, 190, 148, 0.25), transparent 35%),
+    linear-gradient(135deg, #123b2b, #216344);
+  border-radius: 26px;
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.lost-items-hero h1 {
+  margin: 0 0 15px;
+  color: white;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.lost-items-hero p:not(.eyebrow) {
+  max-width: 650px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+}
+
+.lost-items-hero .eyebrow {
+  color: #a9e0bb;
+}
+
+.lost-items-hero .btn {
+  margin-top: 18px;
+  background: white;
+  color: var(--green-900);
+}
+
+.lost-items-hero .btn:hover {
+  background: var(--green-100);
+}
+
+.lost-items-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.lost-items-toolbar input,
+.lost-items-toolbar select {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 17px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: white;
+  outline: none;
+}
+
+.lost-items-toolbar input:focus,
+.lost-items-toolbar select:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(57, 147, 99, 0.1);
+}
+
+.lost-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.lost-item-card {
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lost-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.lost-item-card h2 {
+  margin: 20px 0 12px;
+  font-size: 1.35rem;
+}
+
+.lost-item-card p {
+  font-size: 0.9rem;
+}
+
+.lost-item-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lost-item-category,
+.lost-item-status,
+.report-status {
+  display: inline-flex;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.lost-item-category {
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+.lost-item-status,
+.report-status {
+  background: #fff4df;
+  color: #93631b;
+}
+
+.lost-item-description {
+  min-height: 55px;
+  margin: 18px 0;
+  line-height: 1.7;
+}
+
+.lost-item-card .btn {
+  width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE IMPROVEMENTS
+========================================= */
+
+@media (max-width: 900px) {
+  .lost-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .lost-items-page {
+    padding-top: 25px;
+  }
+
+  .lost-items-hero {
+    padding: 38px 25px;
+    border-radius: 19px;
+  }
+
+  .lost-items-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .lost-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-inner {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .details-layout {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .admin-content {
+    padding: 18px;
+  }
+
+  .admin-tabs {
+    width: 100%;
+  }
+
+  .admin-tabs button {
+    flex: 1;
+    padding: 10px;
+  }
+}
