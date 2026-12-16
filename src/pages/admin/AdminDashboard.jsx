@@ -1,5 +1,5 @@
-﻿import React, { useEffect, useState } from "react";
-
+﻿
+import React, { useEffect, useState } from "react";
 import { API_ROOT } from "../../config/api";
 
 const ITEMS_API = `${API_ROOT}/items`;
@@ -23,6 +23,7 @@ export default function AdminDashboard() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [updatingReport, setUpdatingReport] = useState("");
+  const [deletingReport, setDeletingReport] = useState("");
 
   function getToken() {
     return localStorage.getItem("findit_admin_token");
@@ -36,7 +37,6 @@ export default function AdminDashboard() {
 
       const [itemsResponse, reportsResponse] = await Promise.all([
         fetch(ITEMS_API),
-
         fetch(REPORTS_API, {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -71,9 +71,7 @@ export default function AdminDashboard() {
 
       setMessage("");
     } catch (error) {
-      setMessage(
-        error.message || "Could not connect to the backend."
-      );
+      setMessage(error.message || "Could not connect to the backend.");
     } finally {
       setLoading(false);
     }
@@ -160,9 +158,7 @@ export default function AdminDashboard() {
       setMessage("Found item added successfully!");
       await loadDashboard();
     } catch (error) {
-      setMessage(
-        error.message || "Could not add item. Check your backend."
-      );
+      setMessage(error.message || "Could not add item.");
     } finally {
       setSubmitting(false);
     }
@@ -233,11 +229,47 @@ export default function AdminDashboard() {
       setMessage("Report approved! Status is now In Progress.");
       await loadDashboard();
     } catch (error) {
-      setMessage(
-        error.message || "Unable to update report status."
-      );
+      setMessage(error.message || "Unable to update report status.");
     } finally {
       setUpdatingReport("");
+    }
+  }
+
+  // NEW FEATURE: DELETE LOST REPORT
+  async function handleDeleteReport(reportId) {
+    const confirmed = window.confirm(
+      "Are you sure you want to permanently delete this lost-item report?"
+    );
+
+    if (!confirmed) return;
+
+    setDeletingReport(reportId);
+    setMessage("");
+
+    try {
+      const token = getToken();
+
+      const response = await fetch(`${REPORTS_API}/${reportId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Could not delete lost report."
+        );
+      }
+
+      setMessage("Lost-item report deleted successfully!");
+      await loadDashboard();
+    } catch (error) {
+      setMessage(error.message || "Unable to delete lost report.");
+    } finally {
+      setDeletingReport("");
     }
   }
 
@@ -492,69 +524,80 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div className="reports-list">
-              {reports.map((report) => (
-                <article
-                  className="report-card"
-                  key={report._id || report.id}
-                >
-                  <h3>
-                    {report.itemName || report.name || "Lost item"}
-                  </h3>
+              {reports.map((report) => {
+                const reportId = report._id || report.id;
 
-                  <p>
-                    <strong>Student:</strong>{" "}
-                    {report.name || "Not provided"}
-                  </p>
+                return (
+                  <article
+                    className="report-card"
+                    key={reportId}
+                  >
+                    <h3>
+                      {report.itemName || report.name || "Lost item"}
+                    </h3>
 
-                  <p>
-                    <strong>Email:</strong>{" "}
-                    {report.email || "Not provided"}
-                  </p>
+                    <p>
+                      <strong>Student:</strong>{" "}
+                      {report.name || "Not provided"}
+                    </p>
 
-                  <p>
-                    <strong>Category:</strong>{" "}
-                    {report.category || "Others"}
-                  </p>
+                    <p>
+                      <strong>Email:</strong>{" "}
+                      {report.email || "Not provided"}
+                    </p>
 
-                  <p>
-                    <strong>Last seen:</strong>{" "}
-                    {report.location || "Not provided"}
-                  </p>
+                    <p>
+                      <strong>Category:</strong>{" "}
+                      {report.category || "Others"}
+                    </p>
 
-                  <p>
-                    <strong>Description:</strong>{" "}
-                    {report.description || "No description"}
-                  </p>
+                    <p>
+                      <strong>Last seen:</strong>{" "}
+                      {report.location || "Not provided"}
+                    </p>
 
-                  <p>
-                    <strong>Report status:</strong>{" "}
-                    <span className="report-status">
-                      {report.status || "New"}
-                    </span>
-                  </p>
+                    <p>
+                      <strong>Description:</strong>{" "}
+                      {report.description || "No description"}
+                    </p>
 
-                  {report.status !== "In Progress" &&
-                    report.status !== "Resolved" &&
-                    report.status !== "Closed" && (
-                      <button
-                        type="button"
-                        className="btn btn-primary"
-                        disabled={
-                          updatingReport === (report._id || report.id)
-                        }
-                        onClick={() =>
-                          handleApproveReport(
-                            report._id || report.id
-                          )
-                        }
-                      >
-                        {updatingReport === (report._id || report.id)
-                          ? "Approving..."
-                          : "Approve / Mark In Progress"}
-                      </button>
-                    )}
-                </article>
-              ))}
+                    <p>
+                      <strong>Report status:</strong>{" "}
+                      <span className="report-status">
+                        {report.status || "New"}
+                      </span>
+                    </p>
+
+                    {report.status !== "In Progress" &&
+                      report.status !== "Resolved" &&
+                      report.status !== "Closed" && (
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          disabled={updatingReport === reportId}
+                          onClick={() =>
+                            handleApproveReport(reportId)
+                          }
+                        >
+                          {updatingReport === reportId
+                            ? "Approving..."
+                            : "Approve / Mark In Progress"}
+                        </button>
+                      )}
+
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      disabled={deletingReport === reportId}
+                      onClick={() => handleDeleteReport(reportId)}
+                    >
+                      {deletingReport === reportId
+                        ? "Deleting..."
+                        : "Delete Report"}
+                    </button>
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>
